@@ -24,7 +24,7 @@
 
 ### From Source
 ```bash
-git clone https://github.com/user/my-ocr.git
+git clone https://github.com/deep2code/my-ocr.git
 cd my-ocr
 swift build -c release
 ```
@@ -55,4 +55,4 @@ my-ocr --help
 
 ## Full Changelog
 
-For detailed changes, see: [GitHub Commits](https://github.com/user/my-ocr/commits/v{version})
+For detailed changes, see: [GitHub Commits](https://github.com/deep2code/my-ocr/commits/v{version})

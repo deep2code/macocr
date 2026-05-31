@@ -1,7 +1,7 @@
 # my-ocr
 
-[![CI](https://github.com/user/my-ocr/workflows/CI/badge.svg)](https://github.com/user/my-ocr/actions)
-[![Release](https://github.com/user/my-ocr/workflows/Release/badge.svg)](https://github.com/user/my-ocr/releases)
+[![CI](https://github.com/deep2code/my-ocr/workflows/CI/badge.svg)](https://github.com/deep2code/my-ocr/actions)
+[![Release](https://github.com/deep2code/my-ocr/workflows/Release/badge.svg)](https://github.com/deep2code/my-ocr/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Swift 6.0](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org)
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue.svg)](https://developer.apple.com/macos/)
@@ -30,7 +30,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/user/my-ocr.git
+git clone https://github.com/deep2code/my-ocr.git
 cd my-ocr
 
 # 编译
@@ -42,7 +42,7 @@ swift build -c release
 
 ### 从 Release 下载
 
-访问 [Releases](https://github.com/user/my-ocr/releases) 页面下载预编译的二进制包。
+访问 [Releases](https://github.com/deep2code/my-ocr/releases) 页面下载预编译的二进制包。
 
 ```bash
 # 解压
@@ -263,8 +263,8 @@ git push origin v1.2.0
 
 ## 📮 反馈与支持
 
-- 🐛 报告问题: [GitHub Issues](https://github.com/user/my-ocr/issues)
-- 💡 功能建议: [GitHub Discussions](https://github.com/user/my-ocr/discussions)
+- 🐛 报告问题: [GitHub Issues](https://github.com/deep2code/my-ocr/issues)
+- 💡 功能建议: [GitHub Discussions](https://github.com/deep2code/my-ocr/discussions)
 - 📧 联系方式: 通过 GitHub Issues
 
 ---
