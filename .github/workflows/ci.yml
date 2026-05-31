@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check Swift version
+      run: swift --version
+
+    - name: Build
+      run: swift build -v
+
+    - name: Run tests
+      run: swift test
+
+    - name: Build Release
+      run: swift build -c release
+
+    - name: Verify executable
+      run: |
+        if [ -f .build/release/my-ocr ]; then
+          echo "✓ Executable built successfully"
+          file .build/release/my-ocr
+        else
+          echo "✗ Executable not found"
+          exit 1
+        fi

@@ -1,0 +1,56 @@
+name: Build Matrix
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'Sources/**'
+      - 'Package.swift'
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-macos:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            arch: arm64
+          - os: macos-13
+            arch: x86_64
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check Swift version
+      run: swift --version
+
+    - name: Build for ${{ matrix.arch }}
+      run: swift build -c release --arch ${{ matrix.arch }}
+
+    - name: Verify executable
+      run: |
+        EXECUTABLE=".build/${{ matrix.arch }}-apple-macosx/release/my-ocr"
+        if [ -f "$EXECUTABLE" ]; then
+          echo "✓ Executable built for ${{ matrix.arch }}"
+          file "$EXECUTABLE"
+        else
+          echo "✗ Executable not found for ${{ matrix.arch }}"
+          exit 1
+        fi
+
+    - name: Test execution
+      run: |
+        EXECUTABLE=".build/${{ matrix.arch }}-apple-macosx/release/my-ocr"
+        chmod +x "$EXECUTABLE"
+        "$EXECUTABLE" --help || true
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: my-ocr-macos-${{ matrix.arch }}
+        path: .build/${{ matrix.arch }}-apple-macosx/release/my-ocr
+        retention-days: 7

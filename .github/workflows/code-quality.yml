@@ -1,0 +1,46 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  swift-format:
+    name: Swift Format Check
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install swift-format
+      run: |
+        if ! command -v swift-format &> /dev/null; then
+          echo "swift-format not found, skipping format check"
+          exit 0
+        fi
+
+    - name: Check formatting
+      run: |
+        if command -v swift-format &> /dev/null; then
+          swift-format lint --recursive Sources/ Tests/ || true
+        fi
+
+  validate-package:
+    name: Validate Package.swift
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Validate package manifest
+      run: swift package dump-package > /dev/null
+
+    - name: Resolve dependencies
+      run: swift package resolve || true
+
+    - name: Verify targets
+      run: |
+        echo "Checking package structure..."
+        swift package describe | grep -E "(Name|Type:)" || true
