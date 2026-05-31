@@ -14,7 +14,7 @@
 - 🌏 **多语言支持**: 简体中文、英文智能识别
 - 📍 **位置信息**: 提供归一化坐标和像素坐标
 - 📊 **置信度评分**: 每个识别区域都有可信度评估
-- 💾 **JSON 输出**: 结构化数据，方便程序处理和大模型集成
+- 💾 **多格式输出**: 支持 text、json、yaml、toml 四种输出格式
 - 🤖 **LLM 友好**: 支持 MCP (Model Context Protocol) 集成
 - ⚡ **快速高效**: 命令行工具，易于集成到工作流
 
@@ -57,11 +57,17 @@ sudo ./my-ocr-1.1.0-macos-arm64/install.sh
 ### 基本用法
 
 ```bash
-# 文本格式输出（默认）
+# 文本格式输出（默认，只输出纯 OCR 识别内容）
 my-ocr image.png
 
-# JSON 格式输出（推荐用于程序处理）
+# JSON 格式输出（完整结构化数据）
 my-ocr --format json image.png
+
+# YAML 格式输出（带位置信息）
+my-ocr --format yaml image.png
+
+# TOML 格式输出（带位置信息）
+my-ocr --format toml image.png
 
 # 查看帮助
 my-ocr --help
@@ -71,7 +77,7 @@ my-ocr --help
 
 | 参数 | 简写 | 说明 |
 |------|------|------|
-| `--format <格式>` | `-f` | 输出格式: `text` (默认) 或 `json` |
+| `--format <格式>` | `-f` | 输出格式: `text` (默认), `json`, `yaml`, `toml` |
 | `--help` | `-h` | 显示帮助信息 |
 
 ### 示例
@@ -83,6 +89,12 @@ my-ocr screenshot.png
 # JSON 格式输出
 my-ocr -f json document.jpg
 
+# YAML 格式输出
+my-ocr -f yaml document.jpg
+
+# TOML 格式输出
+my-ocr -f toml document.jpg
+
 # 批量处理
 for img in *.png; do
   my-ocr -f json "$img" > "${img%.png}.json"
@@ -91,38 +103,20 @@ done
 
 ## 📤 输出格式
 
-### 文本格式
+### 文本格式 (text)
 
-```
-============================================================
-OCR 识别结果
-============================================================
-共识别到 3 个文本区域
+简洁模式，只输出纯 OCR 识别的文本内容，适合快速查看和管道处理：
 
-文本区域 #1:
-  内容: "Hello World"
-  置信度: 98.50%
-  位置信息:
-    归一化坐标 (0-1):
-      X: 0.1234
-      Y: 0.2345
-      宽度: 0.3456
-      高度: 0.0567
-    像素坐标:
-      X: 123
-      Y: 234
-      宽度: 345
-      高度: 56
-
-------------------------------------------------------------
-纯文本输出:
-------------------------------------------------------------
+```bash
+$ my-ocr image.png
 Hello World
 这是测试文本
 Additional text
 ```
 
-### JSON 格式
+### JSON 格式 (json)
+
+完整的结构化数据，包含图片信息、文本区域、位置信息和置信度：
 
 ```json
 {
@@ -154,6 +148,75 @@ Additional text
   ],
   "full_text": "Hello World\n这是测试文本\nAdditional text"
 }
+```
+
+### YAML 格式 (yaml)
+
+人类可读的格式，包含完整的位置信息：
+
+```yaml
+# OCR Recognition Results
+image:
+  path: /path/to/image.png
+  width: 1920
+  height: 1080
+
+text_regions:
+  - index: 1
+    text: "Hello World"
+    confidence: 0.985000
+    bounding_box:
+      normalized:
+        x: 0.123400
+        y: 0.234500
+        width: 0.345600
+        height: 0.056700
+      pixel:
+        x: 237
+        y: 253
+        width: 664
+        height: 61
+
+full_text: |
+  Hello World
+  这是测试文本
+  Additional text
+```
+
+### TOML 格式 (toml)
+
+配置文件友好格式，同样包含完整位置信息：
+
+```toml
+# OCR Recognition Results
+[image]
+path = "/path/to/image.png"
+width = 1920
+height = 1080
+
+[[text_regions]]
+index = 1
+text = "Hello World"
+confidence = 0.985000
+
+[text_regions.bounding_box.normalized]
+x = 0.123400
+y = 0.234500
+width = 0.345600
+height = 0.056700
+
+[text_regions.bounding_box.pixel]
+x = 237
+y = 253
+width = 664
+height = 61
+
+[full_text]
+content = """
+Hello World
+这是测试文本
+Additional text
+"""
 ```
 
 ## 🤖 LLM / MCP 集成
