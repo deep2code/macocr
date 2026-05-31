@@ -324,12 +324,6 @@ git push origin v1.2.0
 - [Model Context Protocol](https://modelcontextprotocol.io/) - AI 工具集成标准
 - Swift 社区 - 优秀的编程语言和生态系统
 
-## 📮 反馈与支持
-
-- 🐛 报告问题: [GitHub Issues](https://github.com/deep2code/my-ocr/issues)
-- 💡 功能建议: [GitHub Discussions](https://github.com/deep2code/my-ocr/discussions)
-- 📧 联系方式: 通过 GitHub Issues
-
 ---
 
 **注意**: Vision Framework 的坐标系原点在图片左下角，Y 轴向上。输出的像素坐标已转换为标准图片坐标系（原点在左上角，Y 轴向下）。
